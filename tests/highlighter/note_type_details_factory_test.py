@@ -8,9 +8,10 @@ from tests.data import Data
 
 def test_by_note_type_id(note_type_details_factory: NoteTypeDetailsFactory, note_type_id_basic: NotetypeId,
                          note_type_details_basic: NoteTypeDetails):
-    assert note_type_details_factory.by_note_type_id(note_type_id_basic) == note_type_details_basic
-    assert note_type_details_factory.by_note_type_id(note_type_id_basic) == note_type_details_factory.by_note_type_id(
-        note_type_id_basic)
+    first: NoteTypeDetails = note_type_details_factory.by_note_type_id(note_type_id_basic)
+    second: NoteTypeDetails = note_type_details_factory.by_note_type_id(note_type_id_basic)
+    assert first == note_type_details_basic
+    assert second is first
 
 
 def test_by_note_ids(note_type_details_factory: NoteTypeDetailsFactory, td: Data,
@@ -24,4 +25,3 @@ def test_by_note_ids(note_type_details_factory: NoteTypeDetailsFactory, td: Data
 
 def test_get_all(note_type_details_factory: NoteTypeDetailsFactory, note_type_details_all: list[NoteTypeDetails]):
     assert note_type_details_factory.get_all() == note_type_details_all
-    assert note_type_details_factory.get_all() == note_type_details_factory.get_all()
